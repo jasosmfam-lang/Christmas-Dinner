@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Christmas Day Potluck</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#f6f3ec; --card:#ffffff; --text:#1d2b22; --muted:#5b6b60; --green:#1f6b3a; --red:#b3262e; --line:#e2ddd0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14201a; --card:#1d2d24; --text:#f1efe7; --muted:#a9b8ad; --green:#4caf75; --red:#ef6b73; --line:#2e4236; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.45; }
+  .wrap { max-width:640px; margin:0 auto; padding:20px 16px 40px; }
+  h1 { font-size:1.8rem; margin:8px 0 4px; }
+  .sub { color:var(--muted); margin:0 0 16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin:12px 0; }
+  .card h2 { font-size:1.05rem; margin:0 0 8px; }
+  .when p { margin:2px 0; }
+  .btn { display:block; text-align:center; background:var(--green); color:#fff; text-decoration:none; font-weight:700; font-size:1.1rem; padding:16px; border-radius:12px; margin:16px 0; }
+  .menu { list-style:none; padding:0; margin:0; }
+  .menu li { display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); }
+  .menu li:last-child { border-bottom:0; }
+  .menu span { color:var(--muted); font-size:.92rem; }
+  .menu b { white-space:nowrap; }
+  iframe { width:100%; height:560px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+  .note { color:var(--muted); font-size:.9rem; }
+  .warn { border-color:var(--red); color:var(--red); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Christmas Day Potluck 🎄</h1>
+  <p class="sub">Pick a spot, add your name, done.</p>
+
+  <div class="card when">
+    <h2>Details</h2>
+    <p><b>When:</b> <span id="when">Friday, December 25 · TIME</span></p>
+    <p><b>Where:</b> <span id="where">ADDRESS</span></p>
+  </div>
+
+  <a class="btn" id="open" href="#" target="_blank" rel="noopener">Open the sign-up sheet</a>
+
+  <div class="card">
+    <h2>What we need</h2>
+    <ul class="menu">
+      <li><div>Main<br><span>Hot dish: ham, turkey, lasagna, enchiladas</span></div><b>2</b></li>
+      <li><div>Sides<br><span>Potatoes, veggies, mac and cheese, rolls</span></div><b>3</b></li>
+      <li><div>Salad<br><span>Green, fruit, or pasta</span></div><b>2</b></li>
+      <li><div>Appetizers<br><span>Cheese and crackers, dip, veggie tray</span></div><b>2</b></li>
+      <li><div>Dessert<br><span>Pie, cookies, cake</span></div><b>3</b></li>
+      <li><div>Drinks and ice<br><span>Soda, juice, wine, a bag of ice</span></div><b>2</b></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>No kitchen? No problem.</h2>
+    <p class="note" style="margin:0">Grab a rotisserie chicken, a bagged salad, a store-bought pie, rolls, a veggie tray, or drinks and ice. It all counts.</p>
+  </div>
+
+  <div class="card" id="sheetCard">
+    <h2>Live sign-up sheet</h2>
+    <p class="note">Green means taken. If it doesn’t load well on your phone, use the big button above.</p>
+    <iframe id="sheet" title="Potluck sign-up sheet" loading="lazy"></iframe>
+  </div>
+</div>
+
+<script>
+  // 1) Paste your Google Sheet share link between the quotes (must be set to "Anyone with the link: Editor").
+  const SHEET_URL = "PASTE_YOUR_GOOGLE_SHEET_LINK_HERE";
+
+  const open = document.getElementById("open");
+  const frame = document.getElementById("sheet");
+  if (SHEET_URL.startsWith("https://docs.google.com/spreadsheets/")) {
+    open.href = SHEET_URL;
+    frame.src = SHEET_URL.replace(/\/edit.*$/, "/edit?rm=minimal");
+  } else {
+    open.textContent = "Sign-up sheet link coming soon";
+    open.style.background = "#999";
+    open.removeAttribute("href");
+    document.getElementById("sheetCard").classList.add("warn");
+    frame.style.display = "none";
+  }
+</script>
+</body>
+</html>
