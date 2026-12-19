@@ -5,82 +5,180 @@
 <title>Christmas Day Potluck</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  :root { --bg:#f6f3ec; --card:#ffffff; --text:#1d2b22; --muted:#5b6b60; --green:#1f6b3a; --red:#b3262e; --line:#e2ddd0; }
+  :root { --bg:#f7f1e6; --card:#fffdf8; --text:#1d2b22; --muted:#5f6d62; --green:#1f6b3a; --deep:#12462a; --red:#b3262e; --gold:#c99a2e; --line:#eadfc8; --taken:#e1f1e5; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#14201a; --card:#1d2d24; --text:#f1efe7; --muted:#a9b8ad; --green:#4caf75; --red:#ef6b73; --line:#2e4236; }
+    :root { --bg:#0f1c15; --card:#1a2c22; --text:#f4f0e4; --muted:#aebcb1; --green:#4caf75; --deep:#0c2a1a; --red:#ef6b73; --gold:#e6b84a; --line:#2e4236; --taken:#244230; }
   }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.45; }
-  .wrap { max-width:640px; margin:0 auto; padding:20px 16px 40px; }
-  h1 { font-size:1.8rem; margin:8px 0 4px; }
-  .sub { color:var(--muted); margin:0 0 16px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin:12px 0; }
-  .card h2 { font-size:1.05rem; margin:0 0 8px; }
+  .cane { height:12px; background:repeating-linear-gradient(-45deg,var(--red) 0 14px,#fff 14px 28px); }
+  .hero { background:radial-gradient(circle at 50% 0%, #1f6b3a 0%, var(--deep) 75%); color:#fff; text-align:center; padding:26px 16px 30px; border-bottom:3px solid var(--gold); }
+  .hero .tree { font-size:2.2rem; letter-spacing:.3rem; }
+  .hero h1 { font-family:Georgia,"Times New Roman",serif; font-size:2.1rem; margin:6px 0 4px; color:#fff; text-shadow:0 2px 0 rgba(0,0,0,.25); }
+  .hero p { margin:0; color:#f3e3b0; }
+  .wrap { max-width:640px; margin:0 auto; padding:8px 16px 40px; position:relative; z-index:1; }
+  .card { background:var(--card); border:1px solid var(--line); border-top:4px solid var(--red); border-radius:14px; padding:14px 16px; margin:14px 0; box-shadow:0 2px 6px rgba(0,0,0,.06); }
+  .card:nth-of-type(even) { border-top-color:var(--green); }
+  .card h2 { font-family:Georgia,"Times New Roman",serif; font-size:1.2rem; margin:0 0 2px; }
+  .hint { color:var(--muted); font-size:.9rem; margin:0 0 10px; }
+  .when { border-top-color:var(--gold); }
   .when p { margin:2px 0; }
-  .btn { display:block; text-align:center; background:var(--green); color:#fff; text-decoration:none; font-weight:700; font-size:1.1rem; padding:16px; border-radius:12px; margin:16px 0; }
-  .menu { list-style:none; padding:0; margin:0; }
-  .menu li { display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); }
-  .menu li:last-child { border-bottom:0; }
-  .menu span { color:var(--muted); font-size:.92rem; }
-  .menu b { white-space:nowrap; }
-  iframe { width:100%; height:560px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+  .slot { border-top:1px dashed var(--line); padding:10px 0; }
+  .slot:first-of-type { border-top:0; }
+  .taken { background:var(--taken); border-radius:10px; padding:10px 12px; border-top:0; margin:6px 0; border-left:4px solid var(--green); }
+  .taken b { display:block; }
+  .taken span { color:var(--muted); font-size:.92rem; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; }
+  input { flex:1 1 150px; min-width:0; font:inherit; color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:11px 12px; }
+  input:focus { outline:2px solid var(--gold); outline-offset:1px; }
+  button { font:inherit; font-weight:700; color:#fff; background:var(--red); border:0; border-radius:10px; padding:11px 16px; cursor:pointer; flex:0 0 auto; }
+  button:hover { filter:brightness(1.08); }
+  button:disabled { opacity:.6; cursor:default; }
+  .msg { font-size:.9rem; margin:6px 0 0; min-height:1em; color:var(--red); }
   .note { color:var(--muted); font-size:.9rem; }
-  .warn { border-color:var(--red); color:var(--red); }
+  #status { text-align:center; color:var(--muted); margin:16px 0; }
+  #status.err { color:var(--red); }
+  .snow { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+  .snow i { position:absolute; top:-5vh; color:#fff; opacity:.8; font-style:normal; animation:fall linear infinite; text-shadow:0 0 3px rgba(120,150,170,.6); }
+  @keyframes fall { to { transform:translateY(110vh) translateX(30px); } }
+  @media (prefers-reduced-motion: reduce) { .snow { display:none; } }
 </style>
 </head>
 <body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="cane"></div>
+<div class="hero">
+  <div class="tree">🎄⭐🎁</div>
+  <h1>Christmas Day Potluck</h1>
+  <p>Type what you're bringing, add your name, tap Sign up.</p>
+</div>
 <div class="wrap">
-  <h1>Christmas Day Potluck 🎄</h1>
-  <p class="sub">Pick a spot, add your name, done.</p>
-
   <div class="card when">
-    <h2>Details</h2>
-    <p><b>When:</b> <span id="when">Friday, December 25 · 1400</span></p>
-    <p><b>Where:</b> <span id="where">Schirm-Moolman house</span></p>
+    <h2>🕯️ Details</h2>
+    <p><b>When:</b> <span>Friday, December 25 · TIME</span></p>
+    <p><b>Where:</b> <span>ADDRESS</span></p>
   </div>
 
-  <a class="btn" id="open" href="#" target="_blank" rel="noopener">Open the sign-up sheet</a>
+  <div id="status">Loading sign-ups…</div>
+  <div id="lists"></div>
 
   <div class="card">
-    <h2>What we need</h2>
-    <ul class="menu">
-      <li><div>Main<br><span>Hot dish: ham, turkey, lasagna, enchiladas</span></div><b>2</b></li>
-      <li><div>Sides<br><span>Potatoes, veggies, mac and cheese, rolls</span></div><b>3</b></li>
-      <li><div>Salad<br><span>Green, fruit, or pasta</span></div><b>2</b></li>
-      <li><div>Appetizers<br><span>Cheese and crackers, dip, veggie tray</span></div><b>2</b></li>
-      <li><div>Dessert<br><span>Pie, cookies, cake</span></div><b>3</b></li>
-      <li><div>Drinks and ice<br><span>Soda, juice, wine, a bag of ice</span></div><b>2</b></li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2>No kitchen? No problem.</h2>
+    <h2>🎅 No kitchen? No problem.</h2>
     <p class="note" style="margin:0">Grab a rotisserie chicken, a bagged salad, a store-bought pie, rolls, a veggie tray, or drinks and ice. It all counts.</p>
-  </div>
-
-  <div class="card" id="sheetCard">
-    <h2>Live sign-up sheet</h2>
-    <p class="note">Green means taken. If it doesn’t load well on your phone, use the big button above.</p>
-    <iframe id="sheet" title="Potluck sign-up sheet" loading="lazy"></iframe>
   </div>
 </div>
 
 <script>
-  // 1) Paste your Google Sheet share link between the quotes (must be set to "Anyone with the link: Editor").
-  const SHEET_URL = "https://docs.google.com/spreadsheets/d/1TsDGEGMYYqL7Ugdxh3BeumHXQXWs5s1O/edit?gid=231807586#gid=231807586";
+  // Paste the Web App URL from Apps Script (Deploy > New deployment). It ends in /exec.
+  const SCRIPT_URL = "PASTE_WEB_APP_URL_HERE";
 
-  const open = document.getElementById("open");
-  const frame = document.getElementById("sheet");
-  if (SHEET_URL.startsWith("https://docs.google.com/spreadsheets/")) {
-    open.href = SHEET_URL;
-    frame.src = SHEET_URL.replace(/\/edit.*$/, "/edit?rm=minimal");
-  } else {
-    open.textContent = "Sign-up sheet link coming soon";
-    open.style.background = "#999";
-    open.removeAttribute("href");
-    document.getElementById("sheetCard").classList.add("warn");
-    frame.style.display = "none";
+  // Keep these slot counts the same as LIMITS in the Apps Script.
+  const CATS = [
+    { icon:"🍖", key:"Main",           hint:"Hot dish: ham, turkey, lasagna, enchiladas", slots:2 },
+    { icon:"🥔", key:"Sides",          hint:"Potatoes, veggies, mac and cheese, rolls",   slots:3 },
+    { icon:"🥗", key:"Salad",          hint:"Green, fruit, or pasta",                     slots:2 },
+    { icon:"🧀", key:"Appetizers",     hint:"Cheese and crackers, dip, veggie tray",      slots:2 },
+    { icon:"🍰", key:"Dessert",        hint:"Pie, cookies, cake",                         slots:3 },
+    { icon:"🥂", key:"Drinks and ice", hint:"Soda, juice, wine, a bag of ice",            slots:2 }
+  ];
+
+  const statusEl = document.getElementById("status");
+  const listsEl = document.getElementById("lists");
+
+  function el(tag, props, ...kids) {
+    const e = document.createElement(tag);
+    Object.assign(e, props || {});
+    kids.forEach(k => e.append(k));
+    return e;
   }
+
+  function render(rows) {
+    listsEl.replaceChildren();
+    CATS.forEach(cat => {
+      const taken = rows.filter(r => r.category === cat.key);
+      const card = el("div", { className:"card" },
+        el("h2", { textContent: cat.icon + " " + cat.key }),
+        el("p", { className:"hint", textContent: cat.hint })
+      );
+      for (let i = 0; i < cat.slots; i++) {
+        if (taken[i]) {
+          card.append(el("div", { className:"slot taken" },
+            el("b", { textContent: "✓ " + taken[i].dish }),
+            el("span", { textContent: taken[i].name })
+          ));
+        } else {
+          card.append(openSlot(cat));
+        }
+      }
+      listsEl.append(card);
+    });
+  }
+
+  function openSlot(cat) {
+    const dish = el("input", { placeholder:"What are you bringing?", maxLength:80, autocomplete:"off" });
+    const name = el("input", { placeholder:"Your name", maxLength:60, autocomplete:"name" });
+    const btn  = el("button", { type:"button", textContent:"Sign up" });
+    const msg  = el("p", { className:"msg" });
+
+    btn.addEventListener("click", async () => {
+      const d = dish.value.trim(), n = name.value.trim();
+      if (!d || !n) { msg.textContent = "Please fill in both the dish and your name."; return; }
+      btn.disabled = true; btn.textContent = "Saving…"; msg.textContent = "";
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({ category: cat.key, dish: d, name: n })
+        });
+        const out = await res.json();
+        if (!out.ok) {
+          msg.textContent = out.error === "full"
+            ? "Sorry, that category just filled up. Refreshing…"
+            : "Something went wrong. Please try again.";
+          if (out.error === "full") setTimeout(load, 1500);
+          btn.disabled = false; btn.textContent = "Sign up";
+          return;
+        }
+        await load();
+      } catch (e) {
+        msg.textContent = "Couldn't save. Check your connection and try again.";
+        btn.disabled = false; btn.textContent = "Sign up";
+      }
+    });
+
+    return el("div", { className:"slot" }, el("div", { className:"row" }, dish, name, btn), msg);
+  }
+
+  async function load() {
+    if (!SCRIPT_URL.startsWith("https://script.google.com/")) {
+      statusEl.className = "err";
+      statusEl.textContent = "Sign-up isn't connected yet (missing Web App URL).";
+      return;
+    }
+    try {
+      const res = await fetch(SCRIPT_URL);
+      const data = await res.json();
+      statusEl.style.display = "none";
+      render(data.rows || []);
+    } catch (e) {
+      statusEl.style.display = "";
+      statusEl.className = "err";
+      statusEl.textContent = "Couldn't load the sign-ups. Please refresh.";
+    }
+  }
+  // Falling snow (hidden automatically if the phone is set to reduce motion)
+  (function () {
+    const box = document.getElementById("snow");
+    for (let i = 0; i < 26; i++) {
+      const f = document.createElement("i");
+      f.textContent = "❄";
+      f.style.left = Math.random() * 100 + "vw";
+      f.style.fontSize = (10 + Math.random() * 14) + "px";
+      f.style.animationDuration = (9 + Math.random() * 10) + "s";
+      f.style.animationDelay = (-Math.random() * 15) + "s";
+      box.append(f);
+    }
+  })();
+  load();
 </script>
 </body>
 </html>
